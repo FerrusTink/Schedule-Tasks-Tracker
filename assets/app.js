@@ -1930,6 +1930,10 @@
           const cSno = document.createElement('div');
           cSno.className = 'task-cell';
           if (isEdit) {
+            const snoLabel = document.createElement('span');
+            snoLabel.textContent = String(index + 1);
+            cSno.appendChild(snoLabel);
+
             const wrap = document.createElement('div');
             wrap.className = 'sno-edit-controls';
             const delBtn = document.createElement('button');
@@ -2861,6 +2865,9 @@
         const accountButton = document.getElementById('sign-out-btn');
         updateAccountButton(false);
         accountButton.style.display = 'inline-flex';
+        document.getElementById('auth-dismiss').addEventListener('click', () => {
+          document.getElementById('auth-backdrop').classList.remove('open');
+        });
         accountButton.addEventListener('click', () => {
           document.getElementById('settings-menu').hidden = true;
           document.getElementById('settings-toggle-btn').setAttribute('aria-expanded', 'false');
@@ -2924,6 +2931,8 @@
           catch (err) {
             showCloudStatus(`Could not load cloud data: ${err.message}`);
           }
+        } else {
+          setAuthView('signin');
         }
       }
 

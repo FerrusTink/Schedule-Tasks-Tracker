@@ -493,6 +493,10 @@
       background-color: var(--state-hover);
     }
 
+    .task-row.is-edit-mode .task-cell.editable-cell {
+      background-color: var(--state-hover);
+    }
+
     .sno-edit-controls {
       display: flex;
       align-items: center;
@@ -1727,7 +1731,12 @@
       .stats-highlights, .stats-grid { grid-template-columns: 1fr; }
       .stats-highlight, .stats-card { padding: 16px; }
     }
-    .task-row.is-edit-mode { padding-top: 12px; padding-bottom: 12px; }
-.task-row.is-edit-mode .mini-icon-btn { width: 32px; height: 32px; }
+    .task-row.is-edit-mode .task-cell:first-child { position: relative; }
+    .task-row.is-edit-mode .task-cell:first-child > span { visibility: hidden; }
+    .task-row.is-edit-mode .sno-edit-controls { position: absolute; inset: 0; }
+    .task-row.is-edit-mode .mini-icon-btn { width: 22px; height: 22px; }
 #edit-mode-btn.active-edit { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 #add-task-btn:disabled { background: var(--surface); color: var(--text-secondary); border-color: var(--border); filter: none; }
+.tags-grid .tag-tile { min-width: 112px; padding-right: 40px; justify-content: flex-start; }
+.tags-grid .tag-name-text { width: 100%; }
+.tags-grid .tag-edit-btn { right: 8px; }
